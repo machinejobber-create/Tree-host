@@ -1,0 +1,4 @@
+# Byte-exact files: line-ending conversion would break PDFs (byte offsets) and make the
+# served pdf.js worker differ from the installed one.
+*.pdf binary
+public/pdf.worker.min.mjs -text

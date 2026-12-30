@@ -1,0 +1,39 @@
+PROJECT NOTES - Daniel Okafor
+
+1. Card settlement rewrite (Northwind Payments, 2022)
+
+Context
+The nightly card settlement job was a single Python process that read every transaction of the day, grouped them by merchant and wrote settlement files for the acquiring banks. As volume grew it took around 4 hours and often finished after the bank cut-off, which delayed merchant payouts by a full day.
+
+What I did
+I proposed and led the rewrite as three Go services: an extractor, a settlement calculator and a file publisher, connected by SQS queues. I chose Go because goroutines made it simple to process thousands of merchants in parallel with a bounded worker pool, and the static binaries were easy to deploy on ECS. We partitioned the work by merchant ID so that each worker owned a slice of merchants and no two workers touched the same balance.
+
+Challenges
+The hardest part was reconciliation mismatches between the old and the new system during the parallel run. I built a comparison job that ran both systems on the same day of data and diffed every merchant total. Most mismatches came from rounding: the old code rounded each transaction while the new code rounded the total. We fixed it by adopting banker's rounding per transaction, documented in the settlement spec, and the diff reached zero for 30 days in a row before we switched over.
+
+Result
+Nightly settlement time dropped from 4 hours to 35 minutes and we never missed the bank cut-off again.
+
+2. Ledger migration from MySQL to PostgreSQL (Northwind Payments, 2023)
+
+The ledger lived in a MySQL 5.7 cluster that was close to end of life. I planned the migration in four stages. First we set up logical replication from MySQL into PostgreSQL using Debezium and Kafka Connect. Second the application started dual writes, writing every ledger entry to both databases inside the same request. Third we ran shadow reads for two weeks: every read went to both databases and any difference was logged and alerted. Fourth we did the cutover in a 15-minute maintenance window at 3 a.m., switching reads and writes to PostgreSQL behind a feature flag, with the MySQL path kept warm for a one-click rollback. There was zero downtime for customers and no ledger entry was lost.
+
+3. Idempotency keys for the payments API (Northwind Payments, 2021)
+
+Clients sometimes retried a payment request after a network timeout, which created duplicate charges. I designed idempotency keys: the client sends a unique key with each payment request, we store the key with the response in Redis with a 24-hour TTL, and a unique constraint in PostgreSQL protects against races when two retries arrive at the same moment. A repeated key returns the original response instead of charging again. Duplicate charges went down by 98%.
+
+4. Lab results event pipeline (Contoso Health, 2019)
+
+Clinics needed lab results within minutes, but the old sync was a nightly file export. I designed an event pipeline on Apache Kafka that connected 40 clinics. To make sure no result was lost, each service wrote events with the transactional outbox pattern: the event is saved in the same database transaction as the change and a relay publishes it to Kafka. We used a schema registry with Avro schemas so producers and consumers could evolve independently, and a dead letter queue for messages that failed validation, which the on-call engineer reviewed every morning.
+
+5. Black Friday outage and postmortem (Northwind Payments, November 2022)
+
+On Black Friday the payments API started timing out at the traffic peak. I was the incident commander. We found that the root cause was connection pool exhaustion: a new reporting query held database connections for several seconds. We mitigated it within 25 minutes by disabling the reporting feature flag and raising the pool size, then I led a blameless postmortem. The follow-up actions were a separate read replica for reporting, query timeouts on every connection, and load tests before every peak season.
+
+6. Disagreement about a launch date (Northwind Payments, 2023)
+
+A product manager wanted to launch instant payouts two weeks earlier than my estimate. Instead of arguing, I shared data from our load tests showing that the payout service failed above 300 requests per second. We agreed on a compromise: a limited launch to 5% of merchants on the original date while we finished the scaling work, and a full launch two weeks later. The launch went smoothly and the product manager later asked me to join the planning for the next quarter.
+
+7. Mentoring
+
+At Northwind I mentored four junior engineers. I paired with each of them weekly, gave them ownership of one service each, and reviewed their designs before implementation. Two of them were promoted to mid-level engineers within a year.

@@ -1,0 +1,43 @@
+.floating-answer {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  color: white;
+  border: 1px solid #686b70;
+  border-radius: 7px;
+  font: 16px/1.55 "Segoe UI", sans-serif;
+  text-shadow: 0 1px 2px #18191d;
+}
+.floating-answer header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #ffffff30;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  font-size: 12px;
+}
+.floating-answer[data-native="true"] header { -webkit-app-region: drag; }
+.floating-answer header label, .floating-answer button { -webkit-app-region: no-drag; }
+.floating-answer header span, .floating-answer label { display: inline-flex; align-items: center; gap: 5px; }
+.floating-answer .fa-language { border: 1px solid #75caff; border-radius: 1em; padding: 0 7px; color: #ace1ff; }
+.floating-answer label { margin-left: auto; cursor: default; }
+.floating-answer input { width: clamp(50px, 14vw, 96px); accent-color: #8cd7ff; }
+.floating-answer output { min-width: 32px; font-variant-numeric: tabular-nums; }
+.floating-answer button { display: grid; place-items: center; padding: 4px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+.floating-answer button:hover { background: #ffffff26; }
+.floating-answer button svg { width: 16px; height: 16px; }
+.floating-answer .fa-grip { position: absolute; right: 0; bottom: 0; touch-action: none; cursor: nwse-resize; }
+.floating-answer .fa-scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 20px 24px; overflow-wrap: anywhere; }
+.floating-answer .fa-scroll :is(p, h3, pre, ul, ol) { margin: .4em 0; }
+.floating-answer .fa-scroll :is(h3, strong, code, pre, div, span) { color: inherit; background: transparent; }
+.floating-answer .fa-scroll pre { white-space: pre-wrap; }
+.floating-answer .fa-scroll a { color: #ade2ff; }

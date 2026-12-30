@@ -1,0 +1,34 @@
+DANIEL OKAFOR
+Senior Backend Engineer | Lagos, Nigeria (remote) | daniel.okafor@example.com
+
+SUMMARY
+Backend engineer with 7 years building payment and healthcare systems in Go, Python and PostgreSQL. I like turning slow, fragile batch jobs into reliable services and helping teams ship them safely.
+
+EXPERIENCE
+
+Northwind Payments - Senior Backend Engineer (2021 - 2024)
+- Led the rewrite of the card settlement service from a Python monolith to Go microservices, cutting nightly settlement time from 4 hours to 35 minutes.
+- Migrated the ledger database from MySQL to PostgreSQL with zero downtime using logical replication and dual writes.
+- Introduced idempotency keys for the payments API, which reduced duplicate charges by 98%.
+- Mentored four junior engineers and ran the weekly architecture review.
+
+Contoso Health - Backend Engineer (2018 - 2021)
+- Built the appointment scheduling API in Python (Django REST Framework) serving 1.2 million patients.
+- Designed an event pipeline on Apache Kafka to sync lab results between 40 clinics.
+- Reduced p95 API latency from 900 ms to 180 ms by adding Redis caching and query indexes.
+
+Fabrikam Labs - Software Engineering Intern (2017)
+- Wrote data-cleaning scripts in Python for a sensor analytics dashboard.
+
+SKILLS
+Languages: Go, Python, SQL, TypeScript
+Data: PostgreSQL, MySQL, Redis, Apache Kafka
+Infrastructure: Docker, Kubernetes, Terraform, AWS (ECS, RDS, SQS), GitHub Actions
+Practices: domain-driven design, observability with Prometheus and Grafana, incident response
+
+EDUCATION
+B.Sc. Computer Science, University of Lagos, 2017 - First Class Honours
+
+CERTIFICATIONS
+AWS Certified Solutions Architect - Associate (2022)
+Certified Kubernetes Application Developer (CKAD), 2023

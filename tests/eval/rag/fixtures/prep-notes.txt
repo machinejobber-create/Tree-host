@@ -1,0 +1,16 @@
+INTERVIEW PREP NOTES
+
+Why Tailspin
+I want to work on payments at marketplace scale. Tailspin's move of payouts to an event-driven architecture is exactly the kind of migration I led at Northwind, and I would like to grow into a staff role where I set technical direction across teams.
+
+Salary expectations
+My expectation is a base salary of around 95,000 EUR, flexible depending on the equity and the overall package.
+
+Strengths
+Turning slow batch systems into reliable services, careful migrations without downtime, and calm incident leadership.
+
+Weakness
+I used to take on too much of the hard work myself instead of delegating. I now give each engineer ownership of a service and review designs early, which helped two junior engineers get promoted.
+
+Questions to ask them
+How is on-call organised for the Payments Platform? What does success look like in the first six months?

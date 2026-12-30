@@ -1,0 +1,29 @@
+Staff Engineer, Payments Platform
+Tailspin Commerce - Remote (EMEA)
+
+ABOUT TAILSPIN
+Tailspin Commerce runs an online marketplace in 12 countries. More than 3 million merchants use our checkout, payouts and invoicing products every month. The Payments Platform team owns the services that move money between buyers, merchants and banks.
+
+THE ROLE
+As a Staff Engineer you will set the technical direction for the Payments Platform. You will design the next generation of our payout system, lead initiatives that span several teams, and raise the engineering bar through reviews and mentoring.
+
+WHAT YOU WILL DO
+- Design and build highly available payment services that process millions of transactions a day.
+- Lead the migration of our payouts system to an event-driven architecture.
+- Partner with risk and compliance teams to keep our platform PCI DSS compliant.
+- Take part in the on-call rotation and drive post-incident reviews.
+- Mentor senior and mid-level engineers.
+
+REQUIREMENTS
+- 8+ years of software engineering experience, including distributed systems in production.
+- Strong experience with Go or Java.
+- Experience with event streaming platforms such as Kafka.
+- Experience working with PCI DSS or similar compliance requirements.
+- A track record of leading cross-team technical initiatives.
+
+NICE TO HAVE
+- Experience with Rust.
+- Background in fraud detection or risk scoring.
+
+WHAT WE OFFER
+Fully remote work, a yearly learning budget of 1,500 EUR, and equity for every employee.

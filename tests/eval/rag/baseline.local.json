@@ -1,0 +1,10 @@
+{
+  "questions": 30,
+  "recallAt1": 0.7,
+  "recallAt3": 0.9,
+  "recallAt8": 0.967,
+  "mrr": 0.803,
+  "contextRecall": 0.967,
+  "avgContextChars": 3704,
+  "chunks": 25
+}

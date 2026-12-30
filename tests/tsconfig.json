@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "incremental": false
+  },
+  "include": [
+    "**/*.ts",
+    "../vitest.config.ts",
+    "../playwright.config.ts",
+    "../next-env.d.ts"
+  ],
+  "exclude": []
+}

@@ -1,0 +1,118 @@
+{
+  "name": "realtime-interview-copilot",
+  "version": "1.11.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "desktop": "electron .",
+    "dist": "next build && electron-builder --win",
+    "lint": "next lint",
+    "fix": "biome format --write .",
+    "setup-pinecone": "node scripts/setup-pinecone-index.js",
+    "verify-setup": "node scripts/verify-setup.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:system": "vitest run tests/system",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test",
+    "test:trace": "playwright show-trace",
+    "eval:rag": "vitest run --config vitest.eval.config.ts",
+    "typecheck:tests": "tsc --noEmit -p tests"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.56.0",
+    "@deepgram/sdk": "^3.5.1",
+    "@google/generative-ai": "^0.24.1",
+    "@langchain/community": "^0.3.48",
+    "@langchain/openai": "^0.5.16",
+    "@langchain/pinecone": "^0.2.0",
+    "@pinecone-database/pinecone": "^6.1.1",
+    "@radix-ui/react-avatar": "^1.1.10",
+    "@radix-ui/react-dialog": "^1.1.14",
+    "@radix-ui/react-icons": "^1.3.0",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-progress": "^1.1.7",
+    "@radix-ui/react-separator": "^1.1.7",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.1.0",
+    "@radix-ui/react-tabs": "^1.1.12",
+    "@radix-ui/react-toast": "^1.2.14",
+    "@tavily/core": "^0.5.9",
+    "@types/sharp": "^0.31.1",
+    "@uidotdev/usehooks": "^2.4.1",
+    "@vercel/analytics": "^1.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.6.1",
+    "groq-sdk": "^0.26.0",
+    "jimp": "^1.6.0",
+    "js-tiktoken": "^1.0.14",
+    "langchain": "^0.3.29",
+    "lucide-react": "^0.341.0",
+    "mammoth": "^1.13.0",
+    "next": "^14.2.5",
+    "openai": "^5.8.2",
+    "pdf-parse": "^1.1.1",
+    "pdf2pic": "^3.2.0",
+    "pdfjs-dist": "4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "sharp": "^0.34.2",
+    "tailwind-merge": "^2.4.0",
+    "tailwindcss-animate": "^1.0.7",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.3",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^20.14.14",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.1.0",
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^31.0.1",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.9",
+    "typescript": "^5.5.4",
+    "vitest": "^3.2.7"
+  },
+  "description": "Interview Assistant: live captions and answers for interviews, as a desktop app.",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "local.interview-assistant",
+    "productName": "Interview Assistant",
+    "directories": {
+      "output": "dist-desktop/v${version}"
+    },
+    "asar": false,
+    "files": [
+      "electron/**",
+      "public/**",
+      "next.config.mjs",
+      "package.json",
+      "!**/node_modules/@next/swc-*/**"
+    ],
+    "win": {
+      "target": "zip"
+    },
+    "extraResources": [
+      {
+        "from": ".next",
+        "to": "app/.next",
+        "filter": [
+          "**/*",
+          "!cache/**"
+        ]
+      }
+    ],
+    "compression": "normal",
+    "artifactName": "Interview-Assistant-${version}-win-x64.${ext}"
+  }
+}
